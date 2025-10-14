@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    restart: unless-stopped
+    ports:
+      - "3000:3000"    # Interfaz web
+      - "2222:22"      # SSH para Git
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - DB_TYPE=sqlite3    # ¡SQLite como base de datos!
+      - GITEA__database__PATH=/data/gitea/gitea.db
+    volumes:
+      #- ./data:/data      # Aquí se guarda TODO: repositorios + base de datos
+      - /Volumes/MINIDRIVE/repositorios/gitea-data:/data
+      #- ./config:/etc/gitea
+      - /Volumes/MINIDRIVE/repositorios/gitea-data:/etc/gitea
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
